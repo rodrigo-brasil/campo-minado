@@ -1,60 +1,76 @@
-<!DOCTYPE html>
-<html lang="PT-BR">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Campo minado</title>
+    <meta
+      name="description"
+      content="O campo minado clássico, em JavaScript puro. Funciona com mouse, toque e teclado, em três níveis."
+    />
+    <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1 data-text="title">Campo minado</h1>
+      <fieldset class="switch" data-label="levels">
+        <label><input type="radio" name="level" value="easy" /><span data-text="easy">Fácil</span></label>
+        <label><input type="radio" name="level" value="medium" /><span data-text="medium">Médio</span></label>
+        <label><input type="radio" name="level" value="hard" /><span data-text="hard">Difícil</span></label>
+      </fieldset>
+      <button class="link" id="lang" type="button">English</button>
+    </header>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="./js/scripts.js" defer></script>
-  <script src="https://kit.fontawesome.com/0f7ed121de.js" crossorigin="anonymous"></script>
-
-  <link rel="stylesheet" href="./css/style.css" />
-  <title>Campo Minado</title>
-</head>
-
-<body>
-  <header>
-
-    <div class="containner-header ">
-
-      <div class="bg-light flex-col">
-        <div id="bombs-left"></div>
-        <p class="small-text">Minas</p>
+    <main>
+      <noscript><p class="help">Este jogo precisa de JavaScript.</p></noscript>
+      <div class="tray" id="tray">
+        <div class="panel">
+          <dl>
+            <div>
+              <dt data-text="mines">Minas</dt>
+              <dd id="mines">10</dd>
+            </div>
+            <div>
+              <dt data-text="time">Tempo</dt>
+              <dd id="time">00:00</dd>
+            </div>
+            <div>
+              <dt data-text="best">Recorde</dt>
+              <dd id="best">--:--</dd>
+            </div>
+          </dl>
+          <button class="key" type="button" data-restart data-text="restart">Novo jogo</button>
+        </div>
+        <div class="board" id="board" role="grid" data-label="board"></div>
       </div>
 
-      <div class="bg-light flex-col">
-        <div id="timer">00:00</div>
-        <p class="small-text">Tempo</p>
+      <div role="status" class="status">
+        <div class="result" id="result" hidden>
+          <p><strong id="result-title"></strong> <span id="result-more"></span></p>
+          <button class="key" type="button" data-restart data-text="restart">Novo jogo</button>
+        </div>
       </div>
 
-      <div class="bg-light">
-        <button class="button " id="easy-option">Easy</button>
+      <div class="help">
+        <p class="help__mouse" data-text="helpMouse"></p>
+        <p class="help__touch" data-text="helpTouch"></p>
+        <p class="help__mouse" data-text="helpKeys"></p>
       </div>
 
-      <div class="bg-light">
-        <button class="button" id="medium-option">Medium</button>
-      </div>
-      <div class="bg-light">
-        <button class="button" id="hard-option">Hard</button>
-      </div>
+      <fieldset class="switch tools" data-label="tools">
+        <label><input type="radio" name="tool" value="open" /><span data-text="open">Abrir</span></label>
+        <label><input type="radio" name="tool" value="flag" /><span class="with-flag" data-text="flag">Bandeira</span></label>
+      </fieldset>
+    </main>
 
-    </div>
-
-  </header>
-
-  <div id="game-over-text" class="overlay-text">
-    GAME OVER
-    <span class="overlay-text-small">Click to Restart</span>
-  </div>
-  <div id="win-text" class="overlay-text">
-    VICTORY
-    <span class="overlay-text-small">Click to Restart</span>
-  </div>
-
-  <div class="containner">
-    <div id="minefield" class="grid"></div>
-  </div><!-- containner -->
-
-</body>
-
+    <footer>
+      <a href="https://rodrigobrasil.dev.br/" data-text="author">Feito por Rodrigo Brasil</a>
+      <a href="https://github.com/rodrigo-brasil/campo-minado" data-text="code">Código</a>
+    </footer>
+  </body>
 </html>
